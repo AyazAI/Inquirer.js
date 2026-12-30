@@ -64,6 +64,7 @@ function validateNumber(
 }
 
 export default createPrompt(
+  // oxlint-disable-next-line complexity -- The number prompt body: it derives the default, decides what the settled answer renders as and assembles the status line.
   <Required extends boolean>(
     config: NumberConfig<Required>,
     done: (value: Required extends true ? number : number | undefined) => void,
@@ -89,6 +90,7 @@ export default createPrompt(
 
     const prefix = usePrefix({ status, theme });
 
+    // oxlint-disable-next-line complexity -- The number prompt's one keypress handler: parses and range-checks the answer on enter, then restores the line for backspace, tab (to accept the default) and plain edits.
     useKeypress(async (key, rl) => {
       // Ignore keypress while our prompt is doing other processing.
       if (status !== 'idle') {

@@ -48,6 +48,7 @@ function normalize(value: string): string {
   return lang.toLowerCase();
 }
 
+// oxlint-disable-next-line complexity -- The locale lookup chain (POSIX env vars, LANGUAGE, then Intl): one branch per env var it consults, each guarded by a check that the value is a locale we ship.
 function detectLocale(): string {
   const posixLocale =
     process.env['LC_ALL'] || process.env['LC_MESSAGES'] || process.env['LANG'];

@@ -127,6 +127,7 @@ export default class ScreenManager {
     }
   }
 
+  // oxlint-disable-next-line complexity -- One paint pass: sets the prompt, memoizes the cursor position, wraps the content and the bottom content, then erases and writes the rows below.
   private paint(content: string, bottomContent: string, lineLength: number): void {
     // Write message to screen and setPrompt to control backspace
     const promptLine = lastLine(content);

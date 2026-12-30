@@ -77,6 +77,7 @@ type SearchAction =
   | { type: 'accept' }
   | { type: 'reject'; error: string };
 
+// oxlint-disable-next-line complexity -- One reducer for every search transition (edit, move, submit, validate, cancel); each action is a flat branch, and splitting it would only spread the same state machine out.
 function searchReducer(state: SearchState, action: SearchAction): SearchState {
   if (state.status === 'done') return state;
 
@@ -111,6 +112,7 @@ function searchReducer(state: SearchState, action: SearchAction): SearchState {
 const EMPTY_RESULTS: ReadonlyArray<never> = [];
 
 export default createPrompt(
+  // oxlint-disable-next-line complexity -- The search prompt body: it wires the source, slices the result batch and configures the list in one render pass; the branches are the prompt's own states.
   <const Value>(config: SearchConfig<Value>, done: (value: Value) => void) => {
     const { loop = true, pageSize = 7, validate = () => true } = config;
     const theme = useMemo(
@@ -188,6 +190,7 @@ export default createPrompt(
       }
     }, []);
 
+    // oxlint-disable-next-line complexity -- Search's one keypress handler edits the line, validates, submits, clears and moves the selection; the keypress/shortcut rewrite (#2675) drops both its branches and this exemption.
     useKeypress(async (key, rl) => {
       // Rewrite readline's line when a key landed in it that does not belong to the
       // term: the tab character, or any key pressed while validating.

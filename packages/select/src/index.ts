@@ -110,6 +110,7 @@ export default createPrompt(
 
     const [errorMsg, setError] = useState<string>();
 
+    // oxlint-disable-next-line complexity -- Select's one keypress handler: enter, arrows, the numeric index shortcut, backspace and type-to-search all resolve here, each guarding what the line holds.
     useKeypress((key, rl) => {
       clearTimeout(searchTimeoutRef.current);
       if (errorMsg) {

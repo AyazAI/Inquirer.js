@@ -197,6 +197,7 @@ export default createPrompt(
       return { first, last };
     }, [choices]);
 
+    // oxlint-disable-next-line complexity -- Rawlist's one keypress handler: it resolves the typed key to a choice, guards the disabled and unknown cases, wraps the cursor and restores the line readline drifted from.
     useKeypress((key, rl) => {
       if (isEnterKey(key)) {
         const [selectedChoice] = getSelectedChoice(value, choices);

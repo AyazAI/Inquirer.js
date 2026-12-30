@@ -66,6 +66,7 @@ export default createPrompt<string, InputConfig>((config, done) => {
     return true;
   }
 
+  // oxlint-disable-next-line complexity -- The input prompt's one keypress handler: submit and validation, backspace and tab on the default value, and plain edits, each restoring the line its own way.
   useKeypress(async (key, rl) => {
     // Ignore keypress while our prompt is doing other processing.
     if (status !== 'idle') {

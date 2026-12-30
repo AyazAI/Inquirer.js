@@ -57,6 +57,7 @@ function sequenceForName(name: string): string | null {
  * decodes back to the same keypress — the caller then falls back to emitting
  * a synthetic keypress event.
  */
+// oxlint-disable-next-line complexity -- Maps a key to the bytes a terminal sends for it; the branches are the key kinds (string, ctrl, meta, shift) that do or do not survive the round trip through the decoder.
 export function keypressSequence(key: KeyLike): string | null {
   if (typeof key === 'string') return sequenceForName(key);
 

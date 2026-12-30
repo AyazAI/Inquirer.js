@@ -175,6 +175,7 @@ export default createPrompt(
 
     const [errorMsg, setError] = useState<string>();
 
+    // oxlint-disable-next-line complexity -- Checkbox's one keypress handler: one branch per key it owns (enter, arrows, space, select all, invert, digits) plus the validation around enter.
     useKeypress(async (key, rl) => {
       // Checkbox handles keys directly rather than editing a line buffer;
       // clearing readline's line prevents spaces and shortcut keys from

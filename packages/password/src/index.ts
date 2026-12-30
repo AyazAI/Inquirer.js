@@ -32,6 +32,7 @@ type PasswordConfig = {
   theme?: PartialDeep<Theme<PasswordTheme>>;
 };
 
+// oxlint-disable-next-line complexity -- The password prompt body: the mask, the reveal toggle and the settled answer each pick a different shape for the value before the status line is built.
 export default createPrompt<string, PasswordConfig>((config, done) => {
   const { toggleMask = true, validate = () => true } = config;
   const theme = useMemo(

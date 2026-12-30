@@ -208,6 +208,7 @@ function findFirstSelectableSlot<Value, Extra extends object>(
   return undefined;
 }
 
+// oxlint-disable-next-line complexity -- Walks to the next selectable slot in either direction, looping or not; the wrapping walk and the straight one differ only by `loop`.
 function stepFrom<Value, Extra extends object>(
   slot: ChoiceSlot<Value, Extra>,
   direction: -1 | 1,
@@ -405,6 +406,7 @@ function buildListStore<InputChoice extends Choice<unknown>, Extra extends objec
   return store;
 }
 
+// oxlint-disable-next-line complexity -- The shared list prompt: proxies, batch reuse, the active slot and pagination in one hook body, so its branches are the store's reuse decisions.
 function useListPromptInternal<InputChoice extends Choice<unknown>, Extra extends object>(
   options: BaseOptions<InputChoice['value'], Extra> & {
     choices: ReadonlyArray<InputChoice['value'] | InputChoice | Separator>;

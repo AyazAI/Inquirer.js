@@ -185,6 +185,7 @@ export function breakLines(content: string, width: number): string {
 // height). `lastRowWidth` is measured before trimming: readline counts trailing
 // spaces when reporting the cursor position, so trimming here would make a line
 // that ends exactly at the terminal edge look one column short.
+// oxlint-disable-next-line complexity -- Wraps content and reports its last-line geometry; the branches are the fast paths (single row, single width, no newline) that keep the common case allocation-free.
 export function wrapContent(
   content: string,
   width: number,

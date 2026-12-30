@@ -336,6 +336,7 @@ export function hardWrapAnsi(line: string, width: number): string[] {
   // that close the row they follow and the ones that lead the next row.
   let pending: EscapeAtom[] = [];
 
+  // oxlint-disable-next-line complexity -- Emits one visible cluster into the row being built: collects the escapes leading it, splits the pending escapes at the row break, and closes or carries the style state over.
   const emitCluster = (segmentLength: number, segmentWidth: number): void => {
     // Escapes before a cluster lead it: the row break goes between the escape
     // and the cluster it opens, never inside the cluster itself.
